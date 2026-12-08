@@ -1,7 +1,7 @@
 // ととけんクイズ ver.2 - Service Worker
 // アプリを完全オフライン（機内モードなど）でも動かすためのキャッシュ管理
 
-const CACHE_VERSION = 'tokoken-quiz-v2-1';
+const CACHE_VERSION = 'tokoken-quiz-v2-2';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
