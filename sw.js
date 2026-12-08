@@ -1,7 +1,7 @@
 // ととけんクイズ ver.2 - Service Worker
 // アプリを完全オフライン（機内モードなど）でも動かすためのキャッシュ管理
 
-const CACHE_VERSION = 'tokoken-quiz-v2';
+const CACHE_VERSION = 'tokoken-quiz-v2-1';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
@@ -33,7 +33,7 @@ self.addEventListener('install', (event) => {
     caches.open(CORE_CACHE).then((cache) => {
       return Promise.all(
         CORE_ASSETS.map((url) =>
-          fetch(url, { mode: url.startsWith('http') ? 'no-cors' : 'same-origin' })
+          fetch(url, { mode: url.startsWith('http') ? 'no-cors' : 'same-origin', cache: 'reload' })
             .then((res) => cache.put(url, res))
             .catch(() => {
               // 個別のURLでネットワークエラーが起きても全体のインストールは止めない
